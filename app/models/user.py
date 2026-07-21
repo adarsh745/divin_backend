@@ -22,6 +22,8 @@ class User(Base):
     referral_code = Column(String, unique=True, index=True, nullable=False)
     reward_points = Column(Integer, default=0)
 
+    payment_status = Column(String, default="PENDING")
+
 
 class Referral(Base):
     __tablename__ = "referrals"

@@ -55,7 +55,8 @@ def create_user(db: Session, user: UserCreate):
         coupons_purchased=user.coupons_purchased or 0,
         role=user.role,
         referral_code=ref_code,
-        reward_points=0
+        reward_points=0,
+        payment_status="PENDING"
     )
 
     db.add(db_user)
@@ -115,7 +116,7 @@ def create_user(db: Session, user: UserCreate):
         db.commit()
 
         # Give reward points
-        referrer.reward_points +=35
+        referrer.reward_points +=70
         db.commit()
         db.refresh(referrer)
 

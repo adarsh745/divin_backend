@@ -8,6 +8,13 @@ class Settings:
     PROJECT_NAME: str = "Divine Backend API"
     PROJECT_VERSION: str = "1.0.0"
 
+     # ==========================
+    # Razorpay Configuration
+    # ==========================
+    RAZORPAY_KEY_ID: str = os.getenv("RAZORPAY_KEY_ID", "")
+    RAZORPAY_KEY_SECRET: str = os.getenv("RAZORPAY_KEY_SECRET", "")
+
+
     # CORS origins setting
     BACKEND_CORS_ORIGINS: list[str] = [
         origin.strip() 

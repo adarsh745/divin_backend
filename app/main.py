@@ -5,6 +5,7 @@ from app.core.database import engine, Base
 from app.routes import auth
 from fastapi import WebSocket, WebSocketDisconnect
 from app.websocket.manager import manager
+from app.routes.payment import router as payment_router
 import json
 
 
@@ -33,6 +34,8 @@ app.add_middleware(
 # Register routes
 app.include_router(auth.router, prefix="/api/v1")
 
+#payment
+app.include_router(payment_router, prefix="/api/v1")
 
 #socket implimentation
 @app.websocket("/ws")
